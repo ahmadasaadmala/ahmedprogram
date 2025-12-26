@@ -1,0 +1,1036 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+
+<!DOCTYPE html>
+
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بەرنامەی ئیسلامی</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+    body {
+        font-family: 'Arial', sans-serif;
+        transition: background-color 0.3s, color 0.3s;
+        background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+        color: #333;
+    }
+
+    body.dark {
+        background: #1a1a2e;
+        color: #eee;
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+
+    .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .header h1 {
+        font-size: 28px;
+        color: #2e7d32;
+    }
+
+    body.dark .header h1 {
+        color: #66bb6a;
+    }
+
+    .theme-toggle {
+        padding: 12px;
+        border-radius: 50%;
+        border: none;
+        cursor: pointer;
+        background: white;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        transition: transform 0.2s;
+        font-size: 24px;
+    }
+
+    body.dark .theme-toggle {
+        background: #2d2d44;
+    }
+
+    .theme-toggle:hover {
+        transform: scale(1.1);
+    }
+
+    .tabs {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 30px;
+        overflow-x: auto;
+        padding-bottom: 10px;
+    }
+
+    .tab-btn {
+        padding: 12px 24px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: bold;
+        white-space: nowrap;
+        transition: all 0.3s;
+        background: white;
+        color: #333;
+    }
+
+    body.dark .tab-btn {
+        background: #2d2d44;
+        color: #eee;
+    }
+
+    .tab-btn.active {
+        background: #2e7d32;
+        color: white;
+        box-shadow: 0 4px 12px rgba(46, 125, 50, 0.3);
+    }
+
+    .tab-content {
+        display: none;
+    }
+
+    .tab-content.active {
+        display: block;
+        animation: fadeIn 0.3s;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    .card {
+        padding: 24px;
+        border-radius: 15px;
+        margin-bottom: 20px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        transition: transform 0.2s;
+        background: white;
+    }
+
+    body.dark .card {
+        background: #2d2d44;
+    }
+
+    .card:hover {
+        transform: translateY(-2px);
+    }
+
+    .hero-card {
+        background: linear-gradient(135deg, #2e7d32 0%, #66bb6a 100%);
+        color: white;
+        text-align: center;
+        padding: 40px;
+    }
+
+    .hero-card h2 {
+        font-size: 32px;
+        margin-bottom: 10px;
+    }
+
+    .time-display {
+        font-size: 48px;
+        font-weight: bold;
+        color: #2e7d32;
+        text-align: center;
+        margin: 20px 0;
+    }
+
+    body.dark .time-display {
+        color: #66bb6a;
+    }
+
+    .prayer-times {
+        display: grid;
+        gap: 12px;
+    }
+
+    .prayer-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 15px;
+        border-radius: 10px;
+        background: #e8f5e9;
+    }
+
+    body.dark .prayer-item {
+        background: #1a1a2e;
+    }
+
+    .surah-list {
+        display: grid;
+        gap: 12px;
+        max-height: 600px;
+        overflow-y: auto;
+    }
+
+    .surah-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px;
+        border-radius: 10px;
+        cursor: pointer;
+        background: white;
+        border: 2px solid transparent;
+        transition: all 0.3s;
+    }
+
+    body.dark .surah-item {
+        background: #1a1a2e;
+    }
+
+    .surah-item:hover {
+        border-color: #2e7d32;
+        transform: translateX(-5px);
+    }
+
+    .surah-number {
+        background: #2e7d32;
+        color: white;
+        min-width: 40px;
+        height: 40px;
+        border-radius: 50%;
+
+
+display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+    }
+
+    .hadith-item {
+        padding: 20px;
+        border-right: 4px solid #2e7d32;
+        margin-bottom: 15px;
+        border-radius: 10px;
+        background: white;
+    }
+
+    body.dark .hadith-item {
+        background: #2d2d44;
+    }
+
+    .dhikr-counter {
+        text-align: center;
+        padding: 40px;
+    }
+
+    .counter-display {
+        font-size: 72px;
+        font-weight: bold;
+        color: #2e7d32;
+        margin: 30px 0;
+    }
+
+    body.dark .counter-display {
+        color: #66bb6a;
+    }
+
+    .counter-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin-bottom: 30px;
+    }
+
+    .counter-btn {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        border: none;
+        cursor: pointer;
+        font-size: 32px;
+        color: white;
+        transition: all 0.3s;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    .counter-btn:hover {
+        transform: scale(1.1);
+    }
+
+    .counter-btn:active {
+        transform: scale(0.95);
+    }
+
+    .btn-plus { background: #2e7d32; }
+    .btn-minus { background: #d32f2f; }
+    .btn-reset { background: #757575; }
+
+    .dhikr-list {
+        display: grid;
+        gap: 10px;
+    }
+
+    .dhikr-item {
+        padding: 15px;
+        text-align: center;
+        border-radius: 10px;
+        background: #e8f5e9;
+        font-size: 18px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+
+    body.dark .dhikr-item {
+        background: #1a1a2e;
+    }
+
+    .dhikr-item:hover {
+        background: #2e7d32;
+        color: white;
+        transform: scale(1.05);
+    }
+
+    .city-selector {
+        margin-bottom: 20px;
+    }
+
+    .city-selector select {
+        width: 100%;
+        padding: 12px;
+        border-radius: 10px;
+        border: 2px solid #2e7d32;
+        font-size: 16px;
+        background: white;
+        cursor: pointer;
+    }
+
+    body.dark .city-selector select {
+        background: #2d2d44;
+        color: white;
+    }
+
+    .prayer-steps {
+        display: grid;
+        gap: 15px;
+    }
+
+    .step-item {
+        display: flex;
+        gap: 15px;
+        align-items: flex-start;
+    }
+
+    .step-number {
+        min-width: 40px;
+        height: 40px;
+        background: #2e7d32;
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+    }
+
+    .search-box {
+        width: 100%;
+        padding: 12px 20px;
+        border-radius: 25px;
+        border: 2px solid #2e7d32;
+        font-size: 16px;
+        margin-bottom: 20px;
+        background: white;
+    }
+
+    body.dark .search-box {
+        background: #2d2d44;
+        color: white;
+    }
+
+    .tasbih-buttons {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 15px;
+        margin-top: 20px;
+    }
+
+    .tasbih-btn {
+        padding: 20px;
+        border-radius: 10px;
+        border: none;
+        cursor: pointer;
+        font-size: 18px;
+        font-weight: bold;
+        background: #2e7d32;
+        color: white;
+        transition: all 0.3s;
+    }
+
+    .tasbih-btn:hover {
+        transform: scale(1.05);
+        background: #1b5e20;
+    }
+
+    .dua-item {
+        padding: 20px;
+        border-radius: 10px;
+        margin-bottom: 15px;
+        border-right: 4px solid #2e7d32;
+        background: white;
+    }
+
+    body.dark .dua-item {
+        background: #2d2d44;
+    }
+
+    .dua-title {
+        font-size: 20px;
+        font-weight: bold;
+        margin-bottom: 10px;
+        color: #2e7d32;
+    }
+
+    body.dark .dua-title {
+        color: #66bb6a;
+    }
+
+    .footer {
+        text-align: center;
+        padding: 30px;
+        opacity: 0.7;
+        margin-top: 40px;
+    }
+
+    @media (max-width: 768px) {
+        .counter-display {
+            font-size: 56px;
+        }
+        
+        .time-display {
+            font-size: 36px;
+
+
+}
+
+        .counter-btn {
+            width: 60px;
+            height: 60px;
+            font-size: 24px;
+        }
+    }
+</style>
+
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🕌 بەرنامەی ئیسلامی</h1>
+            <button class="theme-toggle" onclick="toggleTheme()">
+                <span id="theme-icon">🌙</span>
+            </button>
+        </div>
+    <div class="tabs" id="tabs-container">
+        <button class="tab-btn active" data-tab="home">🏠 سەرەکی</button>
+        <button class="tab-btn" data-tab="quran">📖 قورئان</button>
+        <button class="tab-btn" data-tab="hadith">💬 فەرموودە</button>
+        <button class="tab-btn" data-tab="dhikr">📿 زیکر</button>
+        <button class="tab-btn" data-tab="prayer">🕌 نوێژ</button>
+        <button class="tab-btn" data-tab="dua">🤲 دوعا</button>
+        <button class="tab-btn" data-tab="tasbih">⭕ تەسبیح</button>
+    </div>
+
+    <div id="home" class="tab-content active">
+        <div class="card hero-card">
+            <h2>بەخێربێن بۆ بەرنامەی ئیسلامی</h2>
+            <p style="font-size: 18px; margin-top: 10px;">یارمەتیدەری ئیمانی تۆ</p>
+        </div>
+
+        <div class="card">
+            <h3 style="margin-bottom: 15px;">⏰ کات و بەروار</h3>
+            <div class="time-display" id="current-time"></div>
+            <div style="text-align: center; font-size: 18px;" id="current-date"></div>
+        </div>
+
+        <div class="card">
+            <div class="city-selector">
+                <label style="display: block; margin-bottom: 10px; font-weight: bold;">🏙️ هەڵبژاردنی شار:</label>
+                <select id="city-select">
+                    <option value="erbil">هەولێر</option>
+                    <option value="sulaymaniyah">سلێمانی</option>
+                    <option value="duhok">دهۆک</option>
+                    <option value="kirkuk">کەرکووک</option>
+                    <option value="baghdad">بەغدا</option>
+                    <option value="basra">بەسرە</option>
+                    <option value="mosul">مووسڵ</option>
+                </select>
+            </div>
+            
+            <h3 style="margin-bottom: 15px;">🕌 کاتەکانی نوێژ</h3>
+            <div class="prayer-times" id="prayer-times"></div>
+        </div>
+    </div>
+
+    <div id="quran" class="tab-content">
+        <div class="card">
+            <h2 style="margin-bottom: 20px;">📖 سورەتەکانی قورئانی پیرۆز</h2>
+            <input type="text" class="search-box" id="surah-search" placeholder="🔍 گەڕان بە ناوی سورەت...">
+            <div class="surah-list" id="surah-list"></div>
+        </div>
+    </div>
+
+    <div id="hadith" class="tab-content">
+        <div class="card">
+            <h2 style="margin-bottom: 20px;">💬 فەرموودەکانی پێغەمبەر (ص)</h2>
+            <input type="text" class="search-box" id="hadith-search" placeholder="🔍 گەڕان لە فەرموودەکان...">
+            <div id="hadith-list"></div>
+        </div>
+    </div>
+
+    <div id="dhikr" class="tab-content">
+        <div class="card dhikr-counter">
+            <h2 style="margin-bottom: 20px;">📿 ژمێرەری زیکر</h2>
+            <div class="counter-display" id="dhikr-count">0</div>
+            
+            <div class="counter-buttons">
+                <button class="counter-btn btn-plus" onclick="incrementDhikr()">+</button>
+                <button class="counter-btn btn-minus" onclick="decrementDhikr()">-</button>
+                <button class="counter-btn btn-reset" onclick="resetDhikr()">↻</button>
+            </div>
+
+            <div class="dhikr-list">
+                <div class="dhikr-item" onclick="selectDhikr('سبحان الله')">سبحان الله</div>
+                <div class="dhikr-item" onclick="selectDhikr('الحمد لله')">الحمد لله</div>
+                <div class="dhikr-item" onclick="selectDhikr('الله أكبر')">الله أكبر</div>
+                <div class="dhikr-item" onclick="selectDhikr('لا إله إلا الله')">لا إله إلا الله</div>
+                <div class="dhikr-item" onclick="selectDhikr('استغفر الله')">استغفر الله</div>
+
+
+<div class="dhikr-item" onclick="selectDhikr('لا حول ولا قوة إلا بالله')">لا حول ولا قوة إلا بالله</div>
+                <div class="dhikr-item" onclick="selectDhikr('أستغفر الله العظيم')">أستغفر الله العظيم</div>
+                <div class="dhikr-item" onclick="selectDhikr('حسبي الله ونعم الوكيل')">حسبي الله ونعم الوكيل</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="prayer" class="tab-content">
+        <div class="card">
+            <h2 style="margin-bottom: 20px; color: #2e7d32;">🕌 فێربوونی نوێژ</h2>
+            
+            <h3 style="margin: 20px 0;">هەنگاوەکانی نوێژ:</h3>
+            <div class="prayer-steps" id="prayer-steps"></div>
+
+            <h3 style="margin: 30px 0 15px;">ژمارەی رەکعەتەکان:</h3>
+            <div class="prayer-times">
+                <div class="prayer-item">
+                    <span>بەیانی (الفجر)</span>
+                    <span style="font-weight: bold;">2 رەکعەت</span>
+                </div>
+                <div class="prayer-item">
+                    <span>نیوەڕۆ (الظهر)</span>
+                    <span style="font-weight: bold;">4 رەکعەت</span>
+                </div>
+                <div class="prayer-item">
+                    <span>عەسر (العصر)</span>
+                    <span style="font-weight: bold;">4 رەکعەت</span>
+                </div>
+                <div class="prayer-item">
+                    <span>ئێوارە (المغرب)</span>
+                    <span style="font-weight: bold;">3 رەکعەت</span>
+                </div>
+                <div class="prayer-item">
+                    <span>عیشا (العشاء)</span>
+                    <span style="font-weight: bold;">4 رەکعەت</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="dua" class="tab-content">
+        <div class="card">
+            <h2 style="margin-bottom: 20px;">🤲 دوعاکان</h2>
+            <div id="dua-list"></div>
+        </div>
+    </div>
+
+    <div id="tasbih" class="tab-content">
+        <div class="card">
+            <h2 style="margin-bottom: 20px;">⭕ تەسبیحی ئەلکترۆنی</h2>
+            <div class="counter-display" id="tasbih-count">0</div>
+            <div style="text-align: center; margin-bottom: 20px; font-size: 24px; color: #2e7d32; font-weight: bold;" id="current-tasbih">سبحان الله</div>
+            
+            <div class="counter-buttons">
+                <button class="counter-btn btn-plus" onclick="incrementTasbih()">+</button>
+                <button class="counter-btn btn-minus" onclick="decrementTasbih()">-</button>
+                <button class="counter-btn btn-reset" onclick="resetTasbih()">↻</button>
+            </div>
+
+            <div class="tasbih-buttons">
+                <button class="tasbih-btn" onclick="setTasbih('سبحان الله', 33)">سبحان الله (33)</button>
+                <button class="tasbih-btn" onclick="setTasbih('الحمد لله', 33)">الحمد لله (33)</button>
+                <button class="tasbih-btn" onclick="setTasbih('الله أكبر', 34)">الله أكبر (34)</button>
+                <button class="tasbih-btn" onclick="setTasbih('لا إله إلا الله', 100)">لا إله إلا الله (100)</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ</p>
+    </div>
+</div>
+
+<script>
+    const surahs = [
+        { num: 1, name: "الفاتحة", nameKu: "فاتیحە", ayahs: 7 },
+        { num: 2, name: "البقرة", nameKu: "بەقەرە", ayahs: 286 },
+        { num: 3, name: "آل عمران", nameKu: "ئالی عیمران", ayahs: 200 },
+        { num: 4, name: "النساء", nameKu: "نیسا", ayahs: 176 },
+        { num: 5, name: "المائدة", nameKu: "مائیدە", ayahs: 120 },
+        { num: 6, name: "الأنعام", nameKu: "ئەنعام", ayahs: 165 },
+        { num: 7, name: "الأعراف", nameKu: "ئەعراف", ayahs: 206 },
+        { num: 8, name: "الأنفال", nameKu: "ئەنفال", ayahs: 75 },
+        { num: 9, name: "التوبة", nameKu: "تەوبە", ayahs: 129 },
+        { num: 10, name: "يونس", nameKu: "یوونس", ayahs: 109 },
+        { num: 11, name: "هود", nameKu: "هوود", ayahs: 123 },
+
+
+{ num: 12, name: "يوسف", nameKu: "یووسف", ayahs: 111 },
+        { num: 13, name: "الرعد", nameKu: "ڕەعد", ayahs: 43 },
+        { num: 14, name: "إبراهيم", nameKu: "ئیبراهیم", ayahs: 52 },
+        { num: 15, name: "الحجر", nameKu: "حیجر", ayahs: 99 },
+        { num: 16, name: "النحل", nameKu: "نەحل", ayahs: 128 },
+        { num: 17, name: "الإسراء", nameKu: "ئیسرا", ayahs: 111 },
+        { num: 18, name: "الكهف", nameKu: "کەهف", ayahs: 110 },
+        { num: 19, name: "مريم", nameKu: "مەریەم", ayahs: 98 },
+        { num: 20, name: "طه", nameKu: "تاها", ayahs: 135 },
+        { num: 21, name: "الأنبياء", nameKu: "ئەنبیا", ayahs: 112 },
+        { num: 22, name: "الحج", nameKu: "حەج", ayahs: 78 },
+        { num: 23, name: "المؤمنون", nameKu: "مومینوون", ayahs: 118 },
+        { num: 24, name: "النور", nameKu: "نوور", ayahs: 64 },
+        { num: 25, name: "الفرقان", nameKu: "فورقان", ayahs: 77 },
+        { num: 26, name: "الشعراء", nameKu: "شوعەرا", ayahs: 227 },
+        { num: 27, name: "النمل", nameKu: "نەمل", ayahs: 93 },
+        { num: 28, name: "القصص", nameKu: "قەسەس", ayahs: 88 },
+        { num: 29, name: "العنكبوت", nameKu: "عەنکەبووت", ayahs: 69 },
+        { num: 30, name: "الروم", nameKu: "ڕووم", ayahs: 60 },
+        { num: 31, name: "لقمان", nameKu: "لوقمان", ayahs: 34 },
+        { num: 32, name: "السجدة", nameKu: "سەجدە", ayahs: 30 },
+        { num: 33, name: "الأحزاب", nameKu: "ئەحزاب", ayahs: 73 },
+        { num: 34, name: "سبأ", nameKu: "سەبە", ayahs: 54 },
+        { num: 35, name: "فاطر", nameKu: "فاتیر", ayahs: 45 },
+        { num: 36, name: "يس", nameKu: "یاسین", ayahs: 83 },
+        { num: 37, name: "الصافات", nameKu: "سافات", ayahs: 182 },
+        { num: 38, name: "ص", nameKu: "ساد", ayahs: 88 },
+        { num: 39, name: "الزمر", nameKu: "زومەر", ayahs: 75 },
+        { num: 40, name: "غافر", nameKu: "غافیر", ayahs: 85 },
+        { num: 41, name: "فصلت", nameKu: "فوسیلەت", ayahs: 54 },
+        { num: 42, name: "الشورى", nameKu: "شووڕا", ayahs: 53 },
+        { num: 43, name: "الزخرف", nameKu: "زوخروف", ayahs: 89 },
+        { num: 44, name: "الدخان", nameKu: "دوخان", ayahs: 59 },
+        { num: 45, name: "الجاثية", nameKu: "جاسیە", ayahs: 37 },
+        { num: 46, name: "الأحقاف", nameKu: "ئەحقاف", ayahs: 35 },
+        { num: 47, name: "محمد", nameKu: "موحەممەد", ayahs: 38 },
+        { num: 48, name: "الفتح", nameKu: "فەتح", ayahs: 29 },
+        { num: 49, name: "الحجرات", nameKu: "حوجورات", ayahs: 18 },
+        { num: 50, name: "ق", nameKu: "قاف", ayahs: 45 },
+        { num: 51, name: "الذاريات", nameKu: "زاریات", ayahs: 60 },
+        { num: 52, name: "الطور", nameKu: "توور", ayahs: 49 },
+        { num: 53, name: "النجم", nameKu: "نەجم", ayahs: 62 },
+        { num: 54, name: "القمر", nameKu: "قەمەر", ayahs: 55 },
+        { num: 55, name: "الرحمن", nameKu: "ڕەحمان", ayahs: 78 },
+        { num: 56, name: "الواقعة", nameKu: "واقیعە", ayahs: 96 },
+        { num: 57, name: "الحديد", nameKu: "حەدید", ayahs: 29 },
+        { num: 58, name: "المجادلة", nameKu: "موجادەلە", ayahs: 22 },
+        { num: 59, name: "الحشر", nameKu: "حەشر", ayahs: 24 },
+        { num: 60, name: "الممتحنة", nameKu: "مومتەحینە", ayahs: 13 },
+        { num: 61, name: "الصف", nameKu: "سەف", ayahs: 14 },
+        { num: 62, name: "الجمعة", nameKu: "جومعە", ayahs: 11 },
+        { num: 63, name: "المنافقون", nameKu: "مونافیقوون", ayahs: 11 },
+        { num: 64, name: "التغابن", nameKu: "تەغابون", ayahs: 18 },
+        { num: 65, name: "الطلاق", nameKu: "تەلاق", ayahs: 12 },
+        { num: 66, name: "التحريم", nameKu: "تەحریم", ayahs: 12 },
+        { num: 67, name: "الملك", nameKu: "مولک", ayahs: 30 },
+        { num: 68, name: "القلم", nameKu: "قەلەم", ayahs: 52 },
+        { num: 69, name: "الحاقة", nameKu: "حاقە", ayahs: 52 },
+        { num: 70, name: "المعارج", nameKu: "مەعاریج", ayahs: 44 },
+        { num: 71, name: "نوح", nameKu: "نووح", ayahs: 28 },
+        { num: 72, name: "الجن", nameKu: "جن", ayahs: 28 },
+        { num: 73, name: "المزمل", nameKu: "موزەممیل", ayahs: 20 },
+
+
+{ num: 74, name: "المدثر", nameKu: "مودەسسیر", ayahs: 56 },
+        { num: 75, name: "القيامة", nameKu: "قیامە", ayahs: 40 },
+        { num: 76, name: "الإنسان", nameKu: "ئینسان", ayahs: 31 },
+        { num: 77, name: "المرسلات", nameKu: "مورسەلات", ayahs: 50 },
+        { num: 78, name: "النبأ", nameKu: "نەبە", ayahs: 40 },
+        { num: 79, name: "النازعات", nameKu: "نازیعات", ayahs: 46 },
+        { num: 80, name: "عبس", nameKu: "عەبەس", ayahs: 42 },
+        { num: 81, name: "التكوير", nameKu: "تەکویر", ayahs: 29 },
+        { num: 82, name: "الإنفطار", nameKu: "ئینفیتار", ayahs: 19 },
+        { num: 83, name: "المطففين", nameKu: "موتەففین", ayahs: 36 },
+        { num: 84, name: "الإنشقاق", nameKu: "ئینشیقاق", ayahs: 25 },
+        { num: 85, name: "البروج", nameKu: "بوروج", ayahs: 22 },
+        { num: 86, name: "الطارق", nameKu: "تاریق", ayahs: 17 },
+        { num: 87, name: "الأعلى", nameKu: "ئەعلا", ayahs: 19 },
+        { num: 88, name: "الغاشية", nameKu: "غاشیە", ayahs: 26 },
+        { num: 89, name: "الفجر", nameKu: "فەجر", ayahs: 30 },
+        { num: 90, name: "البلد", nameKu: "بەلەد", ayahs: 20 },
+        { num: 91, name: "الشمس", nameKu: "شەمس", ayahs: 15 },
+        { num: 92, name: "الليل", nameKu: "لەیل", ayahs: 21 },
+        { num: 93, name: "الضحى", nameKu: "دوحا", ayahs: 11 },
+        { num: 94, name: "الشرح", nameKu: "شەرح", ayahs: 8 },
+        { num: 95, name: "التين", nameKu: "تین", ayahs: 8 },
+        { num: 96, name: "العلق", nameKu: "عەلەق", ayahs: 19 },
+        { num: 97, name: "القدر", nameKu: "قەدر", ayahs: 5 },
+        { num: 98, name: "البينة", nameKu: "بەییینە", ayahs: 8 },
+        { num: 99, name: "الزلزلة", nameKu: "زەلزەلە", ayahs: 8 },
+        { num: 100, name: "العاديات", nameKu: "عادیات", ayahs: 11 },
+        { num: 101, name: "القارعة", nameKu: "قارعە", ayahs: 11 },
+        { num: 102, name: "التكاثر", nameKu: "تەکاسور", ayahs: 8 },
+        { num: 103, name: "العصر", nameKu: "عەسر", ayahs: 3 },
+        { num: 104, name: "الهمزة", nameKu: "هومەزە", ayahs: 9 },
+        { num: 105, name: "الفيل", nameKu: "فیل", ayahs: 5 },
+        { num: 106, name: "قريش", nameKu: "قورەیش", ayahs: 4 },
+        { num: 107, name: "الماعون", nameKu: "ماعوون", ayahs: 7 },
+        { num: 108, name: "الكوثر", nameKu: "کەوسەر", ayahs: 3 },
+        { num: 109, name: "الكافرون", nameKu: "کافیروون", ayahs: 6 },
+        { num: 110, name: "النصر", nameKu: "نەسر", ayahs: 3 },
+        { num: 111, name: "المسد", nameKu: "مەسەد", ayahs: 5 },
+        { num: 112, name: "الإخلاص", nameKu: "ئیخلاس", ayahs: 4 },
+        { num: 113, name: "الفلق", nameKu: "فەلەق", ayahs: 5 },
+        { num: 114, name: "الناس", nameKu: "ناس", ayahs: 6 }
+    ];
+
+    const hadiths = [
+        { id: 1, text: "خێرترین خەڵک ئەوەیە کە سوودبەخشترین بێت بۆ خەڵکی", source: "پێغەمبەر محمد (ص)" },
+        { id: 2, text: "زانست داواکردن فەرزە لەسەر هەموو موسڵمانێک", source: "پێغەمبەر محمد (ص)" },
+        { id: 3, text: "باشترین کەس ئەوەیە کە قورئان فێربێت و فێری خەڵکی بکات", source: "پێغەمبەر محمد (ص)" },
+        { id: 4, text: "وشەیەکی چاک صەدەقەیە", source: "پێغەمبەر محمد (ص)" },
+        { id: 5, text: "موسڵمانی ڕاستەقینە ئەوەیە کە موسڵمانەکانی دیکە لە زمان و دەستی سەلامەت بن", source: "پێغەمبەر محمد (ص)" },
+        { id: 6, text: "بەستراوە لە هەموو موسڵمانێک لەسەر موسڵمانێکی دیکە شەش مافی هەیە", source: "پێغەمبەر محمد (ص)" },
+        { id: 7, text: "دایکتان خزمەت بکە، پاشان دایکتان، پاشان دایکتان، پاشان باوکتان", source: "پێغەمبەر محمد (ص)" },
+        { id: 8, text: "کەسێک باوەڕی بە خودا و ڕۆژی دواییی هەیە، یان قسەی باش بکات یان بێدەنگ بێت", source: "پێغەمبەر محمد (ص)" },
+        { id: 9, text: "زۆرترین شتێک کە خەڵک دەباتە بەهەشتەوە، ترسی خودا و ئەخلاقی چاکە", source: "پێغەمبەر محمد (ص)" },
+        { id: 10, text: "موسڵمان براوی موسڵمانە، ستەم لێ ناکات و بەرەڕووی دوژمن نایدات", source: "پێغەمبەر محمد (ص)" }
+    ];
+
+    const prayerTimes = {
+        erbil: [
+            { name: "بەیانی", time: "05:30" },
+            { name: "نیوەڕۆ", time: "12:15" },
+            { name: "عەسر", time: "15:00" },
+            { name: "ئێوارە", time: "17:45" },
+
+
+{ name: "عیشا", time: "19:15" }
+        ],
+        sulaymaniyah: [
+            { name: "بەیانی", time: "05:25" },
+            { name: "نیوەڕۆ", time: "12:10" },
+            { name: "عەسر", time: "14:55" },
+            { name: "ئێوارە", time: "17:40" },
+            { name: "عیشا", time: "19:10" }
+        ],
+        duhok: [
+            { name: "بەیانی", time: "05:35" },
+            { name: "نیوەڕۆ", time: "12:20" },
+            { name: "عەسر", time: "15:05" },
+            { name: "ئێوارە", time: "17:50" },
+            { name: "عیشا", time: "19:20" }
+        ],
+        kirkuk: [
+            { name: "بەیانی", time: "05:28" },
+            { name: "نیوەڕۆ", time: "12:13" },
+            { name: "عەسر", time: "14:58" },
+            { name: "ئێوارە", time: "17:43" },
+            { name: "عیشا", time: "19:13" }
+        ],
+        baghdad: [
+            { name: "بەیانی", time: "05:20" },
+            { name: "نیوەڕۆ", time: "12:05" },
+            { name: "عەسر", time: "14:50" },
+            { name: "ئێوارە", time: "17:35" },
+            { name: "عیشا", time: "19:05" }
+        ],
+        basra: [
+            { name: "بەیانی", time: "05:10" },
+            { name: "نیوەڕۆ", time: "11:55" },
+            { name: "عەسر", time: "14:40" },
+            { name: "ئێوارە", time: "17:25" },
+            { name: "عیشا", time: "18:55" }
+        ],
+        mosul: [
+            { name: "بەیانی", time: "05:40" },
+            { name: "نیوەڕۆ", time: "12:25" },
+            { name: "عەسر", time: "15:10" },
+            { name: "ئێوارە", time: "17:55" },
+            { name: "عیشا", time: "19:25" }
+        ]
+    };
+
+    const prayerSteps = [
+        "نیەت بکە و ڕووەو قیبلە بوەستە",
+        "تەکبیرەتوڵ ئیحرام بڵێ (اللە اکبر)",
+        "سورەتی فاتیحە بخوێنەوە",
+        "سورەتێکی دیکە بخوێنەوە",
+        "ڕوکوع بکە و تەسبیحەکان بڵێ",
+        "ڕاست ببەوە و سەمیعەﷲ بڵێ",
+        "سەجدە بکە و تەسبیح بڵێ",
+        "لە نێوان دوو سەجدەدا دابنیشە",
+        "سەجدەی دووەم بکە",
+        "تەشەهود و سەلاوات بخوێنەوە",
+        "سەلام بدە بۆ ڕاست و چەپ"
+    ];
+
+    const duas = [
+        { title: "دوعای بەیانی", text: "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ وَالْحَمْدُ لِلَّهِ", meaning: "بەیانیمان کرد و پاشایەتی هی خودایە و ستایش هی خودایە" },
+        { title: "دوعای خەوتن", text: "بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا", meaning: "بە ناوی تۆ ئەی خودا دەمرم و دەژیم" },
+        { title: "دوعای خواردن", text: "بِسْمِ اللَّهِ وَبَرَكَةِ اللَّهِ", meaning: "بە ناوی خودا و بەرەکەتی خودا" },
+        { title: "دوعای تەواوبوونی خواردن", text: "الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا", meaning: "ستایش بۆ خودا کە خواردنی پێدایین و ئاوی خواردنەوەمانی پێدا" },
+        { title: "دوعای چوونە ماڵەوە", text: "اللَّهُمَّ إِنِّي أَسْأَلُكَ خَیْرَ الْمَوْلِجِ وَخَیْرَ الْمَخْرَجِ", meaning: "ئەی خودا داوات لێ دەکەم باشترین چوونەژوورەوە و باشترین دەرچوون" },
+        { title: "دوعای گەشتکردن", text: "سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا", meaning: "پاکە ئەوەی ئەمەی بۆ ئێمە ڕام کردووە" },
+        { title: "دوعای باران", text: "اللَّهُمَّ صَیِّبًا نَافِعًا", meaning: "ئەی خودا بارانێکی بەسوودبێت" },
+        { title: "دوعای تەندروستی", text: "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَافِیَةَ", meaning: "ئەی خودا داوای تەندروستیت لێدەکەم" }
+    ];
+
+    let dhikrCount = 0;
+    let tasbihCount = 0;
+    let currentTasbih = 'سبحان الله';
+    let tasbihGoal = 33;
+
+    const kuwaitDays = ['یەکشەممە', 'دووشەممە', 'سێشەممە', 'چوارشەممە', 'پێنجشەممە', 'هەینی', 'شەممە'];
+    const kuwaitMonths = ['کانوونی دووەم', 'شوبات', 'ئازار', 'نیسان', 'ئایار', 'حوزەیران', 'تەمموز', 'ئاب', 'ئەیلوول', 'تشرینی یەکەم', 'تشرینی دووەم', 'کانوونی یەکەم'];
+
+    function updateTime() {
+        const now = new Date();
+        const timeStr = now.toLocaleTimeString('en-US', { hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        const dateStr = `${kuwaitDays[now.getDay()]}، ${now.getDate()} ${kuwaitMonths[now.getMonth()]} ${now.getFullYear()}`;
+        
+        const timeEl = document.getElementById('current-time');
+        const dateEl = document.getElementById('current-date');
+
+
+if(timeEl) timeEl.textContent = timeStr;
+        if(dateEl) dateEl.textContent = dateStr;
+    }
+
+    function showTab(tabName) {
+        const tabs = document.querySelectorAll('.tab-content');
+        const buttons = document.querySelectorAll('.tab-btn');
+        
+        tabs.forEach(tab => tab.classList.remove('active'));
+        buttons.forEach(btn => btn.classList.remove('active'));
+        
+        const activeTab = document.getElementById(tabName);
+        if(activeTab) activeTab.classList.add('active');
+        
+        const activeBtn = document.querySelector(`[data-tab="${tabName}"]`);
+        if(activeBtn) activeBtn.classList.add('active');
+    }
+
+    function toggleTheme() {
+        document.body.classList.toggle('dark');
+        const icon = document.getElementById('theme-icon');
+        if(document.body.classList.contains('dark')) {
+            icon.textContent = '☀️';
+        } else {
+            icon.textContent = '🌙';
+        }
+    }
+
+    function updatePrayerTimes() {
+        const city = document.getElementById('city-select').value;
+        const times = prayerTimes[city];
+        const container = document.getElementById('prayer-times');
+        
+        container.innerHTML = times.map(prayer => `
+            <div class="prayer-item">
+                <span>${prayer.name}</span>
+                <span style="font-weight: bold; color: #2e7d32;">${prayer.time}</span>
+            </div>
+        `).join('');
+    }
+
+    function renderSurahs() {
+        const container = document.getElementById('surah-list');
+        container.innerHTML = surahs.map(surah => `
+            <div class="surah-item">
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    <div class="surah-number">${surah.num}</div>
+                    <div>
+                        <div style="font-weight: bold; font-size: 18px;">${surah.nameKu}</div>
+                        <div style="color: #666; font-size: 14px;">${surah.name}</div>
+                    </div>
+                </div>
+                <div style="text-align: left; color: #666;">${surah.ayahs} ئایەت</div>
+            </div>
+        `).join('');
+    }
+
+    function searchSurah() {
+        const searchTerm = document.getElementById('surah-search').value.toLowerCase();
+        const filtered = surahs.filter(s => 
+            s.nameKu.includes(searchTerm) || 
+            s.name.includes(searchTerm) || 
+            s.num.toString().includes(searchTerm)
+        );
+        
+        const container = document.getElementById('surah-list');
+        container.innerHTML = filtered.map(surah => `
+            <div class="surah-item">
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    <div class="surah-number">${surah.num}</div>
+                    <div>
+                        <div style="font-weight: bold; font-size: 18px;">${surah.nameKu}</div>
+                        <div style="color: #666; font-size: 14px;">${surah.name}</div>
+                    </div>
+                </div>
+                <div style="text-align: left; color: #666;">${surah.ayahs} ئایەت</div>
+            </div>
+        `).join('');
+    }
+
+    function renderHadiths() {
+        const container = document.getElementById('hadith-list');
+        container.innerHTML = hadiths.map(hadith => `
+            <div class="hadith-item">
+                <p style="font-size: 18px; line-height: 1.8; margin-bottom: 10px;">${hadith.text}</p>
+                <p style="color: #666; font-size: 14px;">سەرچاوە: ${hadith.source}</p>
+            </div>
+        `).join('');
+    }
+
+    function searchHadith() {
+        const searchTerm = document.getElementById('hadith-search').value.toLowerCase();
+        const filtered = hadiths.filter(h => h.text.toLowerCase().includes(searchTerm));
+        
+        const container = document.getElementById('hadith-list');
+        container.innerHTML = filtered.map(hadith => `
+            <div class="hadith-item">
+                <p style="font-size: 18px; line-height: 1.8; margin-bottom: 10px;">${hadith.text}</p>
+
+
+<p style="color: #666; font-size: 14px;">سەرچاوە: ${hadith.source}</p>
+            </div>
+        `).join('');
+    }
+
+    function renderPrayerSteps() {
+        const container = document.getElementById('prayer-steps');
+        container.innerHTML = prayerSteps.map((step, i) => `
+            <div class="step-item">
+                <div class="step-number">${i + 1}</div>
+                <div style="padding-top: 8px;">${step}</div>
+            </div>
+        `).join('');
+    }
+
+    function renderDuas() {
+        const container = document.getElementById('dua-list');
+        container.innerHTML = duas.map(dua => `
+            <div class="dua-item">
+                <div class="dua-title">${dua.title}</div>
+                <p style="font-size: 20px; margin: 15px 0; font-weight: bold;">${dua.text}</p>
+                <p style="color: #666;">${dua.meaning}</p>
+            </div>
+        `).join('');
+    }
+
+    function incrementDhikr() {
+        dhikrCount++;
+        document.getElementById('dhikr-count').textContent = dhikrCount;
+    }
+
+    function decrementDhikr() {
+        if(dhikrCount > 0) {
+            dhikrCount--;
+            document.getElementById('dhikr-count').textContent = dhikrCount;
+        }
+    }
+
+    function resetDhikr() {
+        dhikrCount = 0;
+        document.getElementById('dhikr-count').textContent = dhikrCount;
+    }
+
+    function selectDhikr(text) {
+        alert('زیکری هەڵبژێردراو: ' + text);
+    }
+
+    function incrementTasbih() {
+        tasbihCount++;
+        const countEl = document.getElementById('tasbih-count');
+        countEl.textContent = tasbihCount;
+        
+        if(tasbihCount === tasbihGoal) {
+            alert(`بەریکخات! ${tasbihGoal} جار ${currentTasbih} تەواو کرد!`);
+        }
+    }
+
+    function decrementTasbih() {
+        if(tasbihCount > 0) {
+            tasbihCount--;
+            document.getElementById('tasbih-count').textContent = tasbihCount;
+        }
+    }
+
+    function resetTasbih() {
+        tasbihCount = 0;
+        document.getElementById('tasbih-count').textContent = tasbihCount;
+    }
+
+    function setTasbih(text, goal) {
+        currentTasbih = text;
+        tasbihGoal = goal || 33;
+        tasbihCount = 0;
+        document.getElementById('current-tasbih').textContent = text + ' (' + tasbihGoal + ')';
+        document.getElementById('tasbih-count').textContent = tasbihCount;
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        updateTime();
+        setInterval(updateTime, 1000);
+        
+        updatePrayerTimes();
+        renderSurahs();
+        renderHadiths();
+        renderPrayerSteps();
+        renderDuas();
+
+        document.getElementById('city-select').addEventListener('change', updatePrayerTimes);
+        document.getElementById('surah-search').addEventListener('keyup', searchSurah);
+        document.getElementById('hadith-search').addEventListener('keyup', searchHadith);
+
+        const tabButtons = document.querySelectorAll('.tab-btn');
+        tabButtons.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const tabName = this.getAttribute('data-tab');
+                showTab(tabName);
+            });
+        });
+    });
+</script>
+
+</body>
+</html>
+
+
+</body>
+</html>
